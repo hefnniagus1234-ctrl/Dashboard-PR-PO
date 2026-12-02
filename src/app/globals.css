@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Skala warna brand Petrindo Jaya Kreasi — teal/petrol blue (#006080) */
+  --color-brand-200: #a5e8f5;
+  --color-brand-300: #7dd6ee;
+  --color-brand-400: #3fbde0;
+  --color-brand-500: #0e9bc4;
+  --color-brand-600: #0080a8;
+  --color-brand-700: #006080;
+  --color-brand-800: #004860;
+  --color-brand-900: #003448;
+
+  /* Aksen sekunder brand — oranye (#e08000) */
+  --color-accent2-300: #ffc98a;
+  --color-accent2-400: #f5a942;
+  --color-accent2-500: #e08000;
+  --color-accent2-600: #c96a00;
+}
+
+/* Petrindo — PR Monitoring Dashboard
+   Brand Petrindo Jaya Kreasi: teal petrol blue #006080 + aksen oranye #e08000 / hijau #60a020 */
+:root {
+  --radius: 0.625rem;
+
+  /* ===== TEMA TERANG (default root) ===== */
+  --background: oklch(0.972 0.006 230);
+  --foreground: oklch(0.26 0.03 240);
+  --card: oklch(0.995 0.003 230);
+  --card-foreground: oklch(0.26 0.03 240);
+  --popover: oklch(0.995 0.003 230);
+  --popover-foreground: oklch(0.26 0.03 240);
+  --primary: oklch(0.458 0.091 230); /* #006080 */
+  --primary-foreground: oklch(0.99 0.003 230);
+  --secondary: oklch(0.945 0.012 230);
+  --secondary-foreground: oklch(0.3 0.03 240);
+  --muted: oklch(0.945 0.012 230);
+  --muted-foreground: oklch(0.5 0.03 240);
+  --accent: oklch(0.592 0.112 225); /* #008bb0 */
+  --accent-foreground: oklch(0.99 0.003 230);
+  --destructive: oklch(0.6 0.22 25);
+  --border: oklch(0.885 0.015 230);
+  --input: oklch(0.9 0.012 230);
+  --ring: oklch(0.458 0.091 230);
+  --chart-1: oklch(0.458 0.091 230); /* teal #006080 */
+  --chart-2: oklch(0.690 0.160 61.4); /* oranye #e08000 */
+  --chart-3: oklch(0.638 0.168 133.3); /* hijau #60a020 */
+  --chart-4: oklch(0.748 0.155 79.8); /* kuning #e0a000 */
+  --chart-5: oklch(0.642 0.175 43); /* oranye merah #e06020 */
+  --sidebar: oklch(0.955 0.01 230);
+  --sidebar-foreground: oklch(0.3 0.03 240);
+  --sidebar-primary: oklch(0.458 0.091 230);
+  --sidebar-primary-foreground: oklch(0.99 0.003 230);
+  --sidebar-accent: oklch(0.92 0.02 230);
+  --sidebar-accent-foreground: oklch(0.28 0.03 240);
+  --sidebar-border: oklch(0.885 0.015 230);
+  --sidebar-ring: oklch(0.458 0.091 230);
+
+  /* Gradien latar halaman (terang) */
+  --body-gradient:
+    radial-gradient(ellipse 80% 60% at 50% -10%, oklch(0.458 0.091 230 / 0.07), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 0%, oklch(0.690 0.16 61.4 / 0.06), transparent 65%);
+
+  /* Glass card (terang) */
+  --glass-bg: linear-gradient(180deg, oklch(0.995 0.003 230 / 0.88), oklch(0.96 0.006 230 / 0.88));
+  --glass-border: oklch(0.458 0.091 230 / 0.16);
+
+  /* Scrollbar (terang) */
+  --scroll-track: oklch(0.94 0.01 230);
+  --scroll-thumb: oklch(0.78 0.03 230);
+  --scroll-thumb-hover: oklch(0.62 0.06 230);
+
+  /* Badge status (terang) */
+  --badge-normal-bg: oklch(0.458 0.091 230 / 0.12);
+  --badge-normal-text: oklch(0.42 0.1 232);
+  --badge-normal-border: oklch(0.458 0.091 230 / 0.4);
+  --badge-warning-bg: oklch(0.690 0.16 61.4 / 0.14);
+  --badge-warning-text: oklch(0.52 0.13 61.4);
+  --badge-warning-border: oklch(0.690 0.16 61.4 / 0.4);
+  --badge-critical-bg: oklch(0.642 0.175 43 / 0.13);
+  --badge-critical-text: oklch(0.5 0.15 43);
+  --badge-critical-border: oklch(0.642 0.175 43 / 0.4);
+  --badge-overdue-bg: oklch(0.6 0.22 25 / 0.12);
+  --badge-overdue-text: oklch(0.5 0.2 25);
+  --badge-overdue-border: oklch(0.6 0.22 25 / 0.45);
+
+  /* KPI glow (terang) */
+  --glow-brand: oklch(0.458 0.091 230 / 0.35);
+  --glow-orange: oklch(0.690 0.16 61.4 / 0.3);
+  --glow-rose: oklch(0.6 0.22 25 / 0.3);
+  --glow-green: oklch(0.638 0.168 133.3 / 0.3);
+  --glow-blue: oklch(0.592 0.112 225 / 0.3);
+}
+
+.dark {
+  /* ===== TEMA GELAP ===== */
+  --background: oklch(0.17 0.025 240);
+  --foreground: oklch(0.96 0.01 225);
+  --card: oklch(0.215 0.028 240);
+  --card-foreground: oklch(0.96 0.01 225);
+  --popover: oklch(0.215 0.028 240);
+  --popover-foreground: oklch(0.96 0.01 225);
+  --primary: oklch(0.592 0.112 225); /* #008bb0 — teal lebih terang agar kontras */
+  --primary-foreground: oklch(0.13 0.02 240);
+  --secondary: oklch(0.28 0.025 240);
+  --secondary-foreground: oklch(0.95 0.01 225);
+  --muted: oklch(0.26 0.022 240);
+  --muted-foreground: oklch(0.7 0.02 230);
+  --accent: oklch(0.592 0.112 225);
+  --accent-foreground: oklch(0.96 0.01 225);
+  --destructive: oklch(0.65 0.22 25);
+  --border: oklch(0.32 0.025 240);
+  --input: oklch(0.28 0.022 240);
+  --ring: oklch(0.592 0.112 225);
+  --chart-1: oklch(0.592 0.112 225); /* teal terang */
+  --chart-2: oklch(0.690 0.16 61.4); /* oranye #e08000 */
+  --chart-3: oklch(0.7 0.17 133.3); /* hijau terang */
+  --chart-4: oklch(0.748 0.155 79.8); /* kuning #e0a000 */
+  --chart-5: oklch(0.68 0.18 43); /* oranye merah terang */
+  --sidebar: oklch(0.15 0.025 240);
+  --sidebar-foreground: oklch(0.95 0.01 225);
+  --sidebar-primary: oklch(0.592 0.112 225);
+  --sidebar-primary-foreground: oklch(0.96 0.01 225);
+  --sidebar-accent: oklch(0.26 0.025 240);
+  --sidebar-accent-foreground: oklch(0.96 0.01 225);
+  --sidebar-border: oklch(0.3 0.025 240);
+  --sidebar-ring: oklch(0.592 0.112 225);
+
+  /* Gradien latar halaman (gelap) */
+  --body-gradient:
+    radial-gradient(ellipse 80% 60% at 50% -10%, oklch(0.28 0.045 240 / 0.55), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 0%, oklch(0.35 0.06 230 / 0.2), transparent 65%);
+
+  /* Glass card (gelap) */
+  --glass-bg: linear-gradient(180deg, oklch(0.235 0.028 240 / 0.85), oklch(0.2 0.026 240 / 0.85));
+  --glass-border: oklch(0.32 0.025 240 / 0.6);
+
+  /* Scrollbar (gelap) */
+  --scroll-track: oklch(0.2 0.02 240);
+  --scroll-thumb: oklch(0.35 0.03 240);
+  --scroll-thumb-hover: oklch(0.45 0.05 230);
+
+  /* Badge status (gelap) */
+  --badge-normal-bg: oklch(0.592 0.112 225 / 0.16);
+  --badge-normal-text: oklch(0.8 0.1 225);
+  --badge-normal-border: oklch(0.592 0.112 225 / 0.4);
+  --badge-warning-bg: oklch(0.690 0.16 61.4 / 0.16);
+  --badge-warning-text: oklch(0.82 0.14 61.4);
+  --badge-warning-border: oklch(0.690 0.16 61.4 / 0.4);
+  --badge-critical-bg: oklch(0.642 0.175 43 / 0.16);
+  --badge-critical-text: oklch(0.82 0.15 43);
+  --badge-critical-border: oklch(0.642 0.175 43 / 0.4);
+  --badge-overdue-bg: oklch(0.65 0.22 25 / 0.18);
+  --badge-overdue-text: oklch(0.78 0.2 25);
+  --badge-overdue-border: oklch(0.65 0.22 25 / 0.45);
+
+  /* KPI glow (gelap) */
+  --glow-brand: oklch(0.592 0.112 225 / 0.35);
+  --glow-orange: oklch(0.690 0.16 61.4 / 0.32);
+  --glow-rose: oklch(0.65 0.22 25 / 0.35);
+  --glow-green: oklch(0.7 0.17 133.3 / 0.32);
+  --glow-blue: oklch(0.592 0.112 225 / 0.32);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--body-gradient);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+/* Custom scrollbar — mengikuti tema */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+/* Glass card helper — mengikuti tema */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+}
+
+.kpi-glow-brand { box-shadow: 0 0 0 1px var(--glow-brand), 0 12px 28px -10px var(--glow-brand); }
+.kpi-glow-orange { box-shadow: 0 0 0 1px var(--glow-orange), 0 12px 28px -10px var(--glow-orange); }
+.kpi-glow-rose { box-shadow: 0 0 0 1px var(--glow-rose), 0 12px 28px -10px var(--glow-rose); }
+.kpi-glow-blue { box-shadow: 0 0 0 1px var(--glow-blue), 0 12px 28px -10px var(--glow-blue); }
+.kpi-glow-green { box-shadow: 0 0 0 1px var(--glow-green), 0 12px 28px -10px var(--glow-green); }
+
+/* Status badge colors — mengikuti tema */
+.status-normal { background: var(--badge-normal-bg); color: var(--badge-normal-text); border: 1px solid var(--badge-normal-border); }
+.status-warning { background: var(--badge-warning-bg); color: var(--badge-warning-text); border: 1px solid var(--badge-warning-border); }
+.status-critical { background: var(--badge-critical-bg); color: var(--badge-critical-text); border: 1px solid var(--badge-critical-border); }
+.status-overdue { background: var(--badge-overdue-bg); color: var(--badge-overdue-text); border: 1px solid var(--badge-overdue-border); }
